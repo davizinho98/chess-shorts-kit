@@ -9,7 +9,7 @@ const Square: React.FC<{square: string; color: string}> = ({square, color}) => {
 };
 
 /** The 64 squares, the last move's squares painted, and whatever is drawn on top (the pieces). */
-export const Board: React.FC<{lastMove?: {from: string; to: string}; children?: React.ReactNode}> = ({
+export const Board: React.FC<{lastMove?: {from: string; to: string; toColor?: string}; children?: React.ReactNode}> = ({
   lastMove,
   children,
 }) => (
@@ -18,7 +18,7 @@ export const Board: React.FC<{lastMove?: {from: string; to: string}; children?: 
       <Square key={sq} square={sq} color={isDark(sq) ? COLORS.dark : COLORS.light} />
     ))}
     {lastMove && <Square square={lastMove.from} color={COLORS.lastMove} />}
-    {lastMove && <Square square={lastMove.to} color={COLORS.lastMove} />}
+    {lastMove && <Square square={lastMove.to} color={lastMove.toColor ?? COLORS.lastMove} />}
     {children}
   </div>
 );
