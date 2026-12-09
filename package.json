@@ -1,0 +1,31 @@
+{
+  "name": "chess-shorts-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Make vertical chess Shorts from a PGN and a song, with Remotion.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "studio": "remotion studio src/index.ts --public-dir",
+    "render": "tsx scripts/render.ts"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "@remotion/renderer": "4.0.547",
+    "chess.js": "1.4.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.7",
+    "@types/react": "19.3.1",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.1"
+  }
+}
