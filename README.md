@@ -62,5 +62,3 @@ CLAUDE.md             o que o Claude Code precisa saber do projeto
 - **chess.js** (BSD-2-Clause) e **React** (MIT).
 - **Música do demo:** uma batida sintética gerada com FFmpeg para este repositório, sem direitos de terceiros. Nos seus vídeos, use só músicas que você tem direito de usar.
 - **Partida do demo:** Paul Morphy x Duque Karl de Brunswick e Conde Isouard, Paris, 1858.
-
-<!-- Autor: falta decidir o crédito (@ do X e/ou canal). -->

@@ -4,6 +4,8 @@ The 12 SVG pieces in this folder are the "cburnett" set by Colin M.L. Burnett ([
 
 The author offers them under GFDL 1.2+, CC BY-SA 3.0, BSD or GPLv2+, at your choice. This repository uses them under the BSD license below. They are not covered by the MIT license of the code.
 
+Changes from the Commons originals (Chess_klt45.svg … Chess_pdt45.svg): renamed to wK.svg … bP.svg, the XML declaration and DOCTYPE removed, and `viewBox="0 0 45 45"` added so they scale. The drawings are unchanged.
+
 ---
 
 Copyright © Colin M.L. Burnett
