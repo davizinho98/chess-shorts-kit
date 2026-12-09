@@ -1,7 +1,7 @@
 import {expect, test} from 'vitest';
 import {readGame} from '../src/chess/game';
 import {readScript} from '../src/script';
-import {buildTimeline, moveProgress, stateAt} from '../src/timeline';
+import {buildTimeline, lastStarted, moveProgress, stateAt} from '../src/timeline';
 
 const s = (o = {}) => readScript({title: 'T', beats: {bpm: 100, offset: 0}, ...o});
 
@@ -40,4 +40,11 @@ test('stateAt: initial before, moving during, piecesAfter after', () => {
   expect(mid.moving?.move.label).toBe('1... e5');
   expect(mid.pieces).toBe(g.moves[0].piecesAfter);
   expect(stateAt(tl, g, 999).pieces).toBe(g.moves[1].piecesAfter);
+});
+
+test('lastStarted is the latest move that has started by this frame', () => {
+  const tl = buildTimeline(2, s());
+  expect(lastStarted(tl, 27)).toBeUndefined();
+  expect(lastStarted(tl, 28)?.index).toBe(0);
+  expect(lastStarted(tl, 999)?.index).toBe(1);
 });

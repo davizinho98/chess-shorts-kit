@@ -48,17 +48,23 @@ export function moveProgress(ev: MoveEvent, frame: number): number {
   return (frame - ev.start) / (ev.land - ev.start);
 }
 
+/** The latest move whose piece has started sliding by `frame`. */
+export function lastStarted(tl: Timeline, frame: number): MoveEvent | undefined {
+  let current: MoveEvent | undefined;
+  for (const ev of tl.events) {
+    if (ev.start > frame) break;
+    current = ev;
+  }
+  return current;
+}
+
 /** The pieces at rest on `frame`, plus the move that is sliding, if any. */
 export function stateAt(
   tl: Timeline,
   game: Game,
   frame: number,
 ): {pieces: BoardPiece[]; moving?: {move: Move; event: MoveEvent; progress: number}} {
-  let current: MoveEvent | undefined;
-  for (const ev of tl.events) {
-    if (ev.start > frame) break;
-    current = ev;
-  }
+  const current = lastStarted(tl, frame);
   if (!current) return {pieces: game.initial};
   const i = current.index;
   if (frame >= current.land) return {pieces: game.moves[i].piecesAfter};
