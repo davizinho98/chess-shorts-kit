@@ -38,7 +38,8 @@ export function buildTimeline(moveCount: number, script: Script): Timeline {
     previousLand = land;
   }
   const lastLand = events.length ? previousLand : Math.round(MIN_INTRO_SECONDS * fps);
-  return {fps, events, durationInFrames: lastLand + Math.round(script.endSeconds * fps)};
+  // at least one frame after the last land, so the last move is seen landed even with endSeconds 0
+  return {fps, events, durationInFrames: Math.max(lastLand + 1, lastLand + Math.round(script.endSeconds * fps))};
 }
 
 /** How far the piece has slid: 0 before `start`, 1 from `land` on. */

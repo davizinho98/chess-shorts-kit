@@ -13,3 +13,9 @@ test('names the field that is missing or wrong', () => {
   expect(() => readScript({title: 'T', beats: {bpm: 100, offset: 0}, classifications: {'1. e4': 'genius'}}))
     .toThrow('script.json: "genius" is not a classification (use brilliant, great, best, mistake, blunder)');
 });
+
+test('negative times are rejected with the field name', () => {
+  const base = {title: 'T', beats: {bpm: 100, offset: 0}};
+  expect(() => readScript({...base, endSeconds: -3})).toThrow('script.json: "endSeconds" must be 0 or more');
+  expect(() => readScript({...base, musicStart: -1})).toThrow('script.json: "musicStart" must be 0 or more');
+});

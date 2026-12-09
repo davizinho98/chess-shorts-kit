@@ -31,6 +31,12 @@ function optionalNumber(o: Record<string, unknown>, key: string, name: string, f
   return o[key] as number;
 }
 
+function optionalTime(o: Record<string, unknown>, key: string, fallback: number): number {
+  const v = optionalNumber(o, key, key, fallback);
+  if (v < 0) fail(`"${key}" must be 0 or more`);
+  return v;
+}
+
 /** Checks the parsed script.json and fills the defaults. Throws an Error naming the field that is wrong. */
 export function readScript(json: unknown): Script {
   if (typeof json !== 'object' || json === null || Array.isArray(json)) fail('must be an object { ... }');
@@ -63,9 +69,9 @@ export function readScript(json: unknown): Script {
     handle: o.handle as string | undefined,
     start: o.start as string | undefined,
     beats: {bpm: beats.bpm as number, offset},
-    musicStart: optionalNumber(o, 'musicStart', 'musicStart', 0),
+    musicStart: optionalTime(o, 'musicStart', 0),
     classifications,
-    endSeconds: optionalNumber(o, 'endSeconds', 'endSeconds', 2),
+    endSeconds: optionalTime(o, 'endSeconds', 2),
     fps,
   };
 }

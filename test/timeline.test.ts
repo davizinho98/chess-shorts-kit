@@ -48,3 +48,8 @@ test('lastStarted is the latest move that has started by this frame', () => {
   expect(lastStarted(tl, 28)?.index).toBe(0);
   expect(lastStarted(tl, 999)?.index).toBe(1);
 });
+
+test('endSeconds 0 still shows the last move landed', () => {
+  const tl = buildTimeline(2, s({endSeconds: 0}));
+  expect(tl.durationInFrames - 1).toBeGreaterThanOrEqual(tl.events[1].land);
+});
